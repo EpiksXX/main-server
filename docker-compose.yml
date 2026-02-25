@@ -1,7 +1,7 @@
 version: "3.8"
 services:
   mc_server:
-    image: itzg/minecraft-server
+    image: itzg/minecraft-server:java8
     container_name: mc_1_7_10_modded
     ports:
       - "25565:25565" # Стандартный порт Minecraft
