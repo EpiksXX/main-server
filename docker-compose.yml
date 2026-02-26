@@ -3,16 +3,20 @@ services:
   mc_server:
     image: itzg/minecraft-server:java8
     container_name: mc_1_7_10_modded
+    # --- ЭТИ СТРОКИ ВКЛЮЧАЮТ КОНСОЛЬ ---
+    tty: true
+    stdin_open: true
+    # -----------------------------------
     ports:
-      - "25565:25565" # Стандартный порт Minecraft
-      - "25575:25575" # Раскомментируй эту строку позже, если захочешь подключить Юну через RCON
+      - "25565:25565"
+      - "25575:25575" # Порт для RCON (теперь он активен)
     environment:
       EULA: "TRUE"
       VERSION: "1.7.10"
-      TYPE: "FORGE"     # Сервер сам скачает и установит Forge!
-      MEMORY: "3G"      # Выделяем 2 ГБ оперативки из твоих 4 ГБ
+      TYPE: "FORGE"
+      MEMORY: "3G" 
     volumes:
-      - mc_data:/data   # Сохраняем мир и моды на диске, чтобы они не пропали при перезапуске
+      - mc_data:/data
     restart: unless-stopped
 
 volumes:
