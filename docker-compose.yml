@@ -15,9 +15,13 @@ services:
       VERSION: "1.7.10"
       TYPE: "FORGE"
       MEMORY: "3G" 
+      # --- ФИКСАЦИЯ ПАРОЛЯ RCON ---
+      ENABLE_RCON: "true"
+      RCON_PASSWORD: "093b6d5e358d302933b7e326"
     volumes:
       - mc_data:/data
     restart: unless-stopped
 
 volumes:
   mc_data:
+  
